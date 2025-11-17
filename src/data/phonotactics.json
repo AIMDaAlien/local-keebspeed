@@ -1,0 +1,48 @@
+{
+  "illegal_initial": [
+    "tl", "dl", "ng", "sr", "zr", "vf", "zs",
+    "ŋ", "ðl", "ðr", "mt", "np", "ŋt", "ŋθ", "ŋð"
+  ],
+  "illegal_final": [
+    "mt", "np", "ŋt", "ŋθ", "ŋð"
+  ],
+  "illegal_anywhere": [
+    "aaa", "eee", "iii", "ooo", "uuu", "hh"
+  ],
+  "valid_initial_clusters": [
+    "bl", "br", "cl", "cr", "dr", "fl", "fr", "gl", "gr", "pl", "pr",
+    "sc", "sk", "sl", "sm", "sn", "sp", "st", "sw", "tr", "tw",
+    "scr", "spl", "spr", "str", "squ", "thr", "shr"
+  ],
+  "valid_final_clusters": [
+    "nd", "nt", "ld", "lt", "mp", "nk", "st", "sk", "sp",
+    "nch", "nge", "nts", "rch", "rth", "sts"
+  ],
+  "common_onsets": [
+    "th", "st", "pr", "ch", "tr", "sh", "br", "cr", "fr", "gr",
+    "wh", "bl", "cl", "fl", "pl", "sl", "dr", "sc", "sm", "sn"
+  ],
+  "common_codas": [
+    "nd", "nt", "ld", "st", "ed", "ing", "er", "tion", "ly", "al"
+  ],
+  "vowel_sequences": {
+    "diphthongs": ["ai", "ay", "ea", "ee", "ei", "ie", "oa", "oe", "oi", "oo", "ou", "ow", "oy", "ue", "ui"],
+    "triphthongs": ["eau", "ieu"]
+  },
+  "syllable_structure": {
+    "max_onset": 3,
+    "max_coda": 4,
+    "requires_nucleus": true
+  },
+  "rules": {
+    "homorganic_nasal_stop": {
+      "description": "Nasal + stop must be same place of articulation",
+      "valid": ["mp", "nt", "nk"],
+      "invalid": ["mt", "np", "nk"]
+    },
+    "sonority_sequencing": {
+      "description": "Sonority must rise toward syllable nucleus",
+      "order": ["stop", "fricative", "nasal", "liquid", "glide", "vowel"]
+    }
+  }
+}

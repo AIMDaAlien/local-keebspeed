@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Font face declarations */
+@font-face {
+  font-family: 'Ubuntu';
+  src: url('/fonts/Ubuntu-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ubuntu';
+  src: url('/fonts/Ubuntu-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  * {
+    @apply antialiased;
+  }
+  
+  body {
+    @apply bg-neutral-900 text-neutral-100 font-sans;
+  }
+  
+  /* Prevent text selection during typing (reduces visual jank) */
+  .typing-area {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  
+  /* GPU-accelerated transforms for smooth animations */
+  .animated {
+    will-change: transform;
+    transform: translateZ(0);
+  }
+}
+
+/* Performance: Disable smooth scrolling on typing area */
+.typing-container {
+  scroll-behavior: auto;
+}
